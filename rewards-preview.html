@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MANEEKO Rewards — Design Preview</title>
+<style>
+:root{--red:#800c0a;--green:#073d2a;--cream:#fff6e5;--gold:#ffd26b;--ink:#19372b;--paper:#fffaf0}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px Arial,Helvetica,sans-serif}a{color:inherit}button,input{font:inherit}button{cursor:pointer}
+.site-header{height:clamp(60px,4.948vw,90px);background:var(--red) url('assets/header.webp') center/100% 100% no-repeat;position:relative}
+.site-header a{position:absolute;inset:0;display:block;font-size:0}
+main{max-width:1160px;margin:auto;padding:45px 20px 70px}.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:#a43e25}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif}h1{font-size:clamp(38px,5vw,64px);color:var(--green);line-height:1.06;margin:10px 0 17px}h2{font-size:30px;color:var(--green)}p{line-height:1.65}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:32px;align-items:center}.intro p{max-width:650px;color:#53685a}
+.mascot-splash{height:245px;background:#f3dbac;border:1px solid #edd0a0;border-radius:25px;display:flex;align-items:center;justify-content:center}.mascot-splash img{max-height:225px;width:100%;object-fit:contain}
+.tabs{display:flex;gap:10px;background:#f3e7d1;border-radius:999px;padding:7px;width:max-content;max-width:100%;margin:30px 0 24px}.tab{border:0;background:transparent;color:var(--green);padding:12px 22px;border-radius:999px;font-weight:800}.tab.active{background:var(--green);color:#fff7df}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:26px;align-items:start}
+.pass{background:var(--red);color:#fff4dd;border-radius:26px;overflow:hidden;box-shadow:0 20px 45px #520e0b27}
+.pass-top{padding:27px 28px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #bb5640}
+.pass-top img{width:84px;height:98px;object-fit:contain}.pass-brand{font-size:31px;font-weight:900;letter-spacing:.045em;color:var(--gold)}.pass-sub{font-size:12px;color:#ffdeab;margin-top:4px}
+.pass-body{padding:24px 28px 29px}.pass-caption{text-transform:uppercase;letter-spacing:.13em;color:#eccb86;font-size:11px;font-weight:bold}.pass-main{font:700 clamp(27px,4vw,40px) Georgia,serif;margin:12px 0}.pass-desc{line-height:1.55;color:#ffead3;font-size:14px}
+.stamp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:24px 0}.stamp{display:grid;place-items:center;height:48px;border-radius:50%;border:1.5px solid #e5b761;color:#e6bd72;background:#78201a;font-weight:bold}.stamp.on{background:#ffd26b;color:#800c0a}.stamp.on:after{content:'★';font-size:23px}.stamp:not(.on):after{content:'·';font-size:27px}
+.reward-banner{background:#fff3d9;border-radius:15px;padding:15px 18px;color:#82301e;font-weight:800;display:flex;gap:11px;align-items:center}.member{display:flex;justify-content:space-between;margin-top:22px;gap:12px}.member small{display:block;color:#edc58c;margin-bottom:5px}.qr{border-radius:8px;background:#fff8e9;color:#143e30;font-size:44px;width:70px;height:70px;display:grid;place-items:center}
+.panel{background:#fffdfa;border:1px solid #e9d7b8;border-radius:21px;padding:26px;box-shadow:0 9px 26px #6543190a}.panel h2{margin:2px 0 10px}.panel p{color:#52685d}.metric{background:#fff2d9;border-radius:12px;padding:16px;margin:13px 0}.metric strong{font-size:28px;color:var(--red)}.metric span{display:block;margin-top:4px;font-size:13px}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px}input[type=number]{width:100%;border:1px solid #d2c29c;border-radius:9px;padding:12px;background:white;color:#18382c}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{background:var(--green);color:#fff7df;border:0;border-radius:30px;padding:13px 19px;font-weight:800}.btn.secondary{background:var(--gold);color:#503213}.btn:disabled{opacity:.5;cursor:not-allowed}
+.notice{margin:24px 0;padding:17px 20px;background:#f8ebcc;border-left:5px solid #d3a84e;font-size:14px;line-height:1.6}.details{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.detail{background:#f3e6d1;border-radius:15px;padding:19px}.detail strong{color:var(--green)}.detail p{margin:8px 0 0;font-size:14px}
+.progress{height:12px;background:#ead8b4;border-radius:30px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:#b48232;transition:width .15s}.row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #ebdfcb}
+footer{background:var(--green);color:#fff5df;text-align:center;padding:25px;font-size:13px}
+@media(max-width:780px){.site-header{height:65px;background-image:url('assets/header-logo.webp');background-size:auto 65px;background-position:left}.site-header:after{content:'Rewards';position:absolute;right:22px;top:22px;color:#ffd26b;font-weight:bold;pointer-events:none}main{padding-top:30px}.intro,.columns{grid-template-columns:1fr}.mascot-splash{height:180px}.mascot-splash img{max-height:170px}.details{grid-template-columns:1fr}.tabs{width:100%}.tab{flex:1;padding:12px 10px}.pass-top{padding:20px}.pass-body{padding:20px}.stamp{height:43px}}
+</style></head>
+<body><header class="site-header"><a href="index.html" aria-label="Back to MANEEKO homepage">Back to MANEEKO</a></header>
+<main><section class="intro"><div><div class="eyebrow">A little luck in every order</div><h1>More than a bite.<br>More to delight.</h1><p>Welcome to the MANEEKO Rewards Club. Earn with eligible orders, watch your rewards grow, and save your member card to your phone — no MANEEKO app needed.</p><p><b>Two programmes. One familiar MANEEKO experience.</b></p></div><div class="mascot-splash"><img src="assets/mobile-mascot.webp" alt="MANEEKO Manee mascot" onerror="this.src='assets/manee-chef.svg'"></div></section>
+<div class="tabs" role="tablist" aria-label="Customer type"><button class="tab active" id="b2cTab" aria-selected="true">For home (B2C)</button><button class="tab" id="b2bTab" aria-selected="false">For business (B2B)</button></div>
+<div class="columns"><section class="pass" aria-label="MANEEKO loyalty pass"><div class="pass-top"><img src="assets/manee-chef.svg" alt="Original Manee chef mascot"><div><div class="pass-brand">MANEEKO</div><div class="pass-sub">A Little Luck in Every Bite</div><div class="pass-caption" style="margin-top:14px">REWARDS CLUB · MEMBER CARD</div></div></div><div class="pass-body"><div class="pass-caption" id="cardType">FOR HOME · B2C</div><div class="pass-main" id="cardHeading">Every order brings a little luck.</div><div class="pass-desc" id="cardCopy">Collect 10 stamps from eligible orders and unlock ₹75 off a future order.</div><div class="stamp-grid" id="stamps"></div><div class="reward-banner" id="rewardBanner">★ Just 3 more orders to your reward</div><div class="member"><div><small>DEMO MEMBER</small><b>MANEEKO · MNK-000124</b><small style="margin-top:9px">Present your member code when requested</small></div><div class="qr" aria-label="Illustrative code, not a functioning QR">▦</div></div></div></section>
+<section class="panel"><div class="eyebrow">Interactive design preview</div><h2 id="simTitle">Try a B2C purchase</h2><p id="simDescription">Each verified, fulfilled order with at least 2 paid packs and ₹350 in eligible product value earns 1 stamp.</p><label for="quantity" id="quantityLabel">Paid packs in this order</label><input id="quantity" type="number" min="1" max="10000" value="2"><label for="orderValue" id="valueLabel">Eligible order subtotal (₹)</label><input id="orderValue" type="number" min="0" value="350"><div class="actions"><button class="btn" id="add">Simulate completed order</button><button class="btn secondary" id="reset">Reset demo</button></div><div class="metric"><strong id="balance">7 / 10 stamps</strong><span id="balanceText">3 qualifying orders left</span></div><div class="progress"><div id="bar" style="width:70%"></div></div><div class="row"><span>Qualifying paid orders</span><b id="orders">7</b></div><div class="row"><span id="unitLabel">Qualifying paid packs</span><b id="packs">14</b></div><div class="row"><span>Available rewards</span><b id="rewards">0</b></div><div class="actions"><button class="btn secondary" id="redeem" disabled>Simulate reward redemption</button></div><p style="font-size:12px" id="footnote">Demo only. No backend data, payment or wallet issuance occurs here.</p></section></div>
+<div class="notice"><strong>Important:</strong> This is a visual and rule-simulation preview. The reward is not activated on the production website, and the decorative member code is not a scannable wallet credential. Loyalty credits must be issued only by a trusted server after verification and fulfilment; never by browser-side buttons.</div>
+<section class="details"><div class="detail"><strong>Business rewards</strong><p>Minimum 10 paid packs per eligible order. Every 10 eligible paid packs earns 1 stamp. At 100 eligible paid packs, unlock 2 eligible free packs for a subsequent qualifying order.</p></div><div class="detail"><strong>Home rewards</strong><p>1 stamp per eligible paid and fulfilled order — not per packet. After 10 stamps, unlock ₹75 off a subsequent order of ₹500 or more, with no stacking.</p></div><div class="detail"><strong>Built around your website</strong><p>Original header artwork, site palette and Manee mascot from the MANEEKO GitHub assets. Secure Apple / Google Wallet issuance is a future backend integration.</p></div></section>
+</main><footer>MANEEKO · A Little Luck in Every Bite · Design preview only</footer>
+<script>
+(function(){
+let type='b2c',b2c={orders:7,packs:14,earned:0,redeemed:0},b2b={orders:7,packs:70,earned:0,redeemed:0};
+const $=id=>document.getElementById(id);
+const format=n=>n.toLocaleString('en-IN');
+function totals(){let s=type==='b2c'?b2c:b2b;let units=type==='b2c'?s.orders:Math.floor(s.packs/10);let earned=Math.floor(units/10);return {s,units,earned,available:earned-s.redeemed};}
+function render(){const bus=type==='b2b',t=totals(),steps=t.units%10,progress=t.available>0?10:steps;
+$('b2cTab').classList.toggle('active',!bus);$('b2bTab').classList.toggle('active',bus);
+$('b2cTab').setAttribute('aria-selected',String(!bus));$('b2bTab').setAttribute('aria-selected',String(bus));
+$('cardType').textContent=bus?'FOR BUSINESS · B2B':'FOR HOME · B2C';
+$('cardHeading').textContent=bus?'Good business deserves good fortune.':'Every order brings a little luck.';
+$('cardCopy').textContent=bus?'Every 10 eligible paid packs earns a stamp. Unlock 2 free packs at 100 paid packs.':'Collect 10 stamps from eligible orders and unlock ₹75 off your next qualifying order.';
+$('stamps').replaceChildren();for(let i=0;i<10;i++){const e=document.createElement('div');e.className='stamp'+(i<progress?' on':'');$('stamps').append(e)}
+$('rewardBanner').textContent=t.available>0?(bus?'★ 2 free packs available to redeem':'★ ₹75 reward available to redeem'):(bus?'★ '+(10-steps)*10+' more eligible packs to reward':'★ '+(10-steps)+' more qualifying orders to reward');
+$('simTitle').textContent=bus?'Try a B2B wholesale order':'Try a B2C purchase';
+$('simDescription').textContent=bus?'Every paid, fulfilled order of at least 10 packs contributes to cumulative eligible packs. Each 10 packs = 1 stamp.':'Each paid, fulfilled order of at least 2 packs and ₹350 eligible subtotal earns exactly 1 stamp.';
+$('valueLabel').hidden=bus;$('orderValue').hidden=bus;
+$('quantity').min=bus?'10':'2';$('quantity').value=bus?'10':'2';
+$('balance').textContent=format(t.units)+' / '+format(Math.ceil(t.units/10)*10 || 10)+' lifetime stamp progress';
+$('balanceText').textContent=bus?format(t.s.packs)+' eligible paid packs recorded':format(t.s.orders)+' eligible orders recorded';
+$('bar').style.width=(progress*10)+'%';$('orders').textContent=format(t.s.orders);$('packs').textContent=format(t.s.packs);
+$('rewards').textContent=bus?format(t.available*2)+' free packs':format(t.available)+' × ₹75 vouchers';$('redeem').disabled=t.available<=0;
+$('unitLabel').textContent='Qualifying paid packs';$('redeem').textContent=bus?'Redeem 2 free packs (demo)':'Redeem ₹75 voucher (demo)';
+$('footnote').textContent=bus?'A single 100-pack order earns 10 stamps and unlocks 2 packs. Every eligible pack is counted only once.':'The reward may be applied only to a future qualifying order of at least ₹500. No double rewards for a large single order.';
+}
+$('b2cTab').onclick=()=>{type='b2c';render()};$('b2bTab').onclick=()=>{type='b2b';render()};
+$('add').onclick=()=>{let q=Math.floor(Number($('quantity').value)),value=Number($('orderValue').value);if(!Number.isFinite(q)||(type==='b2b'?q<10:q<2)||(type==='b2c'&&(!Number.isFinite(value)||value<350))){alert(type==='b2b'?'Minimum 10 paid packs for a qualifying B2B order.':'B2C order must include at least 2 paid packs and ₹350 eligible subtotal.');return}let s=type==='b2c'?b2c:b2b;s.orders++;s.packs+=q;render()};
+$('redeem').onclick=()=>{let t=totals();if(t.available>0){t.s.redeemed++;render()}};
+$('reset').onclick=()=>{b2c={orders:7,packs:14,redeemed:0};b2b={orders:7,packs:70,redeemed:0};render()};
+render();
+})();
+</script></body></html>
