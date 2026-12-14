@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "passTypeIdentifier": "pass.com.nlindustries.maneeko.fortune",
+  "teamIdentifier": "YOUR_TEAM_ID",
+  "serialNumber": "MNK-TEST-000124",
+  "organizationName": "MANEEKO",
+  "description": "MANEEKO Fortune Club test membership",
+  "logoText": "MANEEKO",
+  "backgroundColor": "rgb(128,12,10)",
+  "foregroundColor": "rgb(255,246,229)",
+  "labelColor": "rgb(255,210,107)",
+  "storeCard": {
+    "headerFields": [
+      {
+        "key": "stamps",
+        "label": "FORTUNE STAMPS",
+        "value": "7 / 10"
+      }
+    ],
+    "primaryFields": [
+      {
+        "key": "reward",
+        "label": "NEXT REWARD",
+        "value": "₹75 off"
+      }
+    ],
+    "secondaryFields": [
+      {
+        "key": "member",
+        "label": "MEMBER",
+        "value": "Noel Fernando"
+      }
+    ],
+    "auxiliaryFields": [
+      {
+        "key": "remaining",
+        "label": "TO UNLOCK",
+        "value": "3 more orders"
+      }
+    ],
+    "backFields": [
+      {
+        "key": "test",
+        "label": "TEST ONLY",
+        "value": "No monetary value. Not redeemable."
+      },
+      {
+        "key": "terms",
+        "label": "Proposed reward rules",
+        "value": "One stamp per qualifying fulfilled order of at least 2 packs and ₹350. Ten stamps unlock ₹75 off an eligible order of ₹500 or more."
+      },
+      {
+        "key": "website",
+        "label": "MANEEKO website",
+        "value": "https://noelfernando24.github.io/Maneeko/"
+      }
+    ]
+  },
+  "barcodes": [
+    {
+      "format": "PKBarcodeFormatQR",
+      "message": "MNK-TEST-000124",
+      "messageEncoding": "iso-8859-1",
+      "altText": "TEST ONLY"
+    }
+  ]
+}
